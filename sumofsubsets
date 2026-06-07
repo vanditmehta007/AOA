@@ -1,0 +1,60 @@
+#include <stdio.h>
+
+int set[20];
+int subsetArr[20];
+
+int n,target;
+
+void sumOfSubsets(int index,int sum,int subsetSize)
+{
+    if(sum==target)
+    {
+        printf("Subset Found: { ");
+
+        for(int i=0;i<subsetSize;i++)
+            printf("%d ",subsetArr[i]);
+
+        printf("}\n");
+
+        return;
+    }
+
+    if(index>=n || sum>target)
+        return;
+
+    // Include current element
+    subsetArr[subsetSize]=set[index];
+
+    sumOfSubsets(
+        index+1,
+        sum+set[index],
+        subsetSize+1
+    );
+
+    // Exclude current element
+    sumOfSubsets(
+        index+1,
+        sum,
+        subsetSize
+    );
+}
+
+int main()
+{
+    printf("Enter number of elements: ");
+    scanf("%d",&n);
+
+    printf("Enter set elements:\n");
+
+    for(int i=0;i<n;i++)
+        scanf("%d",&set[i]);
+
+    printf("Enter target sum: ");
+    scanf("%d",&target);
+
+    printf("\nPossible Subsets:\n");
+
+    sumOfSubsets(0,0,0);
+
+    return 0;
+}
