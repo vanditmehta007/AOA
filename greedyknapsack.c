@@ -28,6 +28,7 @@ int main()
         item[i].weight;
     }
 
+    //bubble sort in descending order.
     for(int i=0;i<n-1;i++)
     {
         for(int j=0;j<n-i-1;j++)

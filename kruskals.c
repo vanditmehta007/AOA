@@ -41,6 +41,7 @@ int main()
         scanf("%d%d%d",&edge[i].u,&edge[i].v,&edge[i].w);
     }
 
+    //bubble sort the edges.
     for(int i=0;i<e-1;i++)
     {
         for(int j=0;j<e-i-1;j++)
